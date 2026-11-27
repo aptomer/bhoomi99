@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karnataka Land Trust & Legal Tools | Bhoomi99 (ಭೂಮಿ99)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .tool-box-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <div class="nav-left">
+        <a href="index.html" class="brand-logo"></a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search & Map</a></li>
+        <li><a href="trust-tools.html" class="nav-link active">E-Swathu & Tools</a></li>
+        <li><a href="pricing.html" class="nav-link">Pricing Plans</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        </div>
+        <div id="navAuthBox"></div>
+        <a href="post-property.html" class="btn btn-post btn-sm">
+          <i class="fa-solid fa-plus"></i> <span data-i18n="postPropertyBtn">+ Post Free</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="padding-top:2.5rem; padding-bottom:4rem;">
+    <div style="text-align:center; max-width:800px; margin:0 auto 3rem;">
+      <div style="font-size:0.8rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.05em;">Institutional Grade Due Diligence</div>
+      <h1 style="font-size:2.2rem; font-weight:800; margin-bottom:0.75rem;">Karnataka Land Trust & Cadastral Tools</h1>
+      <p style="color:var(--text-muted); font-size:1rem; line-height:1.6;">
+        Verify E-Swathu forms, decode Bhoomi RTC Pahani terms, calculate site conversion metrics, and estimate bank loan EMIs before signing any agreement.
+      </p>
+    </div>
+
+    <!-- TOOL 1: E-Swathu Status Checker -->
+    <div class="tool-box-card" id="eswathu">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+        <div style="width:48px; height:48px; border-radius:12px; background:var(--primary-subtle); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+        <div>
+          <h2 style="font-size:1.4rem; font-weight:800;">E-Swathu Status Checker (Form 9 & 11)</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Confirm legal Gram Panchayat registration for residential sites in Karnataka</p>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <form id="eSwathuSearchForm">
+          <div class="form-group">
+            <label class="form-label">Gram Panchayat (ಗ್ರಾಮ ಪಂಚಾಯತಿ)</label>
+            <select id="eswathuGpSelect" class="form-control">
+              <option value="Kasarkod GP (Honnavar)">Kasarkod GP (Honnavar, Uttara Kannada)</option>
+              <option value="Mavalli GP (Bhatkal)">Mavalli GP (Bhatkal, Uttara Kannada)</option>
+              <option value="Kola GP (Malpe / Udupi)">Kola GP (Malpe / Udupi)</option>
+              <option value="Mirjan GP (Kumta)">Mirjan GP (Kumta, Uttara Kannada)</option>
+              <option value="Trasi GP (Kundapura)">Trasi GP (Kundapura, Udupi)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Property ID (PID) / Form 9 Assessment Number *</label>
+            <input type="text" id="eswathuPidInput" class="form-control" placeholder="e.g. 15020080010020045" value="15020080010020045" required>
+            <span class="form-help">Enter 17-digit PID printed on E-Swathu digital certificate.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+            <i class="fa-solid fa-magnifying-glass"></i> Verify E-Swathu Record
+          </button>
+        </form>
+
+        <div>
+          <div id="eswathuResultBox" style="display:block;">
+            <div style="background:#ecfdf5; border:1px solid #10b981; border-radius:12px; padding:1.25rem;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+                <div>
+                  <span class="badge badge-verified"><i class="fa-solid fa-circle-check"></i> E-Swathu Form 9 & 11A Issued</span>
+                  <h4 style="font-size:1.1rem; font-weight:800; margin-top:0.35rem; color:#064e3b;">Valid Grama Thana Property</h4>
+                </div>
+                <span style="font-size:0.8rem; font-weight:700; background:#fff; padding:4px 8px; border-radius:6px; border:1px solid #10b981;">PID: 15020080010020045</span>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; font-size:0.85rem; background:#fff; padding:1rem; border-radius:8px; margin-bottom:1rem;">
+                <div><span style="color:#64748b;">Gram Panchayat:</span><br><strong>Kasarkod GP (Honnavar)</strong></div>
+                <div><span style="color:#64748b;">Khata Type:</span><br><strong style="color:var(--primary);">Form 11A (Non-Agri Approved)</strong></div>
+                <div><span style="color:#64748b;">Tax Status:</span><br><strong style="color:#047857;">Paid (Current Financial Year)</strong></div>
+                <div><span style="color:#64748b;">Owner on Record:</span><br><strong>Ganesh Hegde & Co-sharers</strong></div>
+              </div>
+
+              <div style="font-size:0.8rem; color:#064e3b; display:flex; justify-content:space-between; align-items:center;">
+                <span>Verified against Karnataka RDPR digital e-Swathu registry.</span>
+                <a href="https://e-swathu.kar.nic.in" target="_blank" class="btn btn-outline-primary btn-sm" style="background:#fff;">
+                  Open Official Portal <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOL 2: Karnataka Land Unit Converter -->
+    <div class="tool-box-card" id="converter">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+        <div style="width:48px; height:48px; border-radius:12px; background:var(--accent-subtle); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
+          <i class="fa-solid fa-ruler-combined"></i>
+        </div>
+        <div>
+          <h2 style="font-size:1.4rem; font-weight:800;">Karnataka Cadastral Land Converter</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Type in any box to instantly convert between Acres, Guntas, Cents, and Square Feet</p>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1.25rem; background:var(--bg-body); padding:1.5rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" style="color:var(--primary-dark);">Acres (ಎಕರೆ)</label>
+          <input type="number" id="convAcres" class="form-control" value="1" step="0.01" style="font-size:1.15rem; font-weight:800;">
+          <span class="form-help">1 Acre = 40 Guntas</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" style="color:var(--primary-dark);">Guntas (ಗುಂಟೆ)</label>
+          <input type="number" id="convGuntas" class="form-control" value="40" step="0.1" style="font-size:1.15rem; font-weight:800;">
+          <span class="form-help">1 Gunta = 1,089 sq.ft</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" style="color:var(--primary-dark);">Cents (ಸೆಂಟ್ಸ್)</label>
+          <input type="number" id="convCents" class="form-control" value="100" step="0.1" style="font-size:1.15rem; font-weight:800;">
+          <span class="form-help">100 Cents = 1 Acre</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" style="color:var(--primary-dark);">Square Feet (ಚದರ ಅಡಿ)</label>
+          <input type="number" id="convSqft" class="form-control" value="43560" style="font-size:1.15rem; font-weight:800;">
+          <span class="form-help">43,560 sq.ft = 1 Acre</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOL 3: Land & Housing Loan EMI Calculator -->
+    <div class="tool-box-card" id="emi">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+        <div style="width:48px; height:48px; border-radius:12px; background:var(--gold-subtle); color:var(--gold); display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
+          <i class="fa-solid fa-calculator"></i>
+        </div>
+        <div>
+          <h2 style="font-size:1.4rem; font-weight:800;">Land & Housing Loan EMI Calculator</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Evaluate monthly installments, total interest cost, and bank eligibility</p>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between;">
+              <label class="form-label">Loan Amount</label>
+              <strong id="emiLoanAmountDisplay" style="color:var(--primary);">₹50.0 Lakhs</strong>
+            </div>
+            <input type="range" id="emiLoanAmount" min="500000" max="30000000" step="100000" value="5000000" style="width:100%; accent-color:var(--primary);">
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between;">
+              <label class="form-label">Loan Tenure (Years)</label>
+              <strong id="emiTenureDisplay" style="color:var(--primary);">20 Years</strong>
+            </div>
+            <input type="range" id="emiTenureYears" min="5" max="30" step="1" value="20" style="width:100%; accent-color:var(--primary);">
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between;">
+              <label class="form-label">Interest Rate (% p.a)</label>
+              <strong id="emiRateDisplay" style="color:var(--primary);">8.5 %</strong>
+            </div>
+            <input type="range" id="emiInterestRate" min="7" max="14" step="0.25" value="8.5" style="width:100%; accent-color:var(--primary);">
+          </div>
+        </div>
+
+        <div style="background:var(--bg-body); border-radius:var(--radius-lg); padding:1.75rem; display:flex; flex-direction:column; justify-content:center; text-align:center; border:1px solid var(--border-color);">
+          <div style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Estimated Monthly EMI</div>
+          <div id="emiMonthlyVal" style="font-size:2.4rem; font-weight:800; color:var(--primary-dark); margin:0.5rem 0 1rem;">₹43,391</div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; border-top:1px solid var(--border-color); padding-top:1rem; text-align:left;">
+            <div>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Principal Amount:</span>
+              <div id="emiPrincipalVal" style="font-weight:700;">₹50,00,000</div>
+            </div>
+            <div>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Total Interest:</span>
+              <div id="emiInterestVal" style="font-weight:700; color:var(--gold);">₹54,13,879</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal Due Diligence Checklist (Karnataka 10 Commandments) -->
+    <div class="tool-box-card" id="rtc">
+      <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:1rem; color:var(--primary-dark);">
+        <i class="fa-solid fa-scale-balanced"></i> 10 Must-Check Rules for Land in Karnataka (ಆಸ್ತಿ ಖರೀದಿ ಮುನ್ನೆಚ್ಚರಿಕೆಗಳು)
+      </h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+        <div style="background:var(--bg-body); padding:1rem; border-radius:8px; border-left:4px solid var(--primary);">
+          <strong>1. Column 9 & 12 of RTC (Pahani)</strong>
+          <p style="font-size:0.85rem; color:#475569; margin-top:4px;">Column 9 shows the owner name and Column 12 shows who is actually cultivating or in physical possession.</p>
+        </div>
+        <div style="background:var(--bg-body); padding:1rem; border-radius:8px; border-left:4px solid var(--primary);">
+          <strong>2. Mutation Extract (MR)</strong>
+          <p style="font-size:0.85rem; color:#475569; margin-top:4px;">Mutation shows the flow of title (inheritance, gift, sale deed). Ensure there are no pending dispute notices (Takararu).</p>
+        </div>
+        <div style="background:var(--bg-body); padding:1rem; border-radius:8px; border-left:4px solid var(--primary);">
+          <strong>3. E-Swathu Form 9 vs Form 11B</strong>
+          <p style="font-size:0.85rem; color:#475569; margin-top:4px;">Form 9 & 11A are fully approved layouts. Form 11B is for unauthorized layouts where only property tax is collected.</p>
+        </div>
+        <div style="background:var(--bg-body); padding:1rem; border-radius:8px; border-left:4px solid var(--primary);">
+          <strong>4. DC Conversion Order</strong>
+          <p style="font-size:0.85rem; color:#475569; margin-top:4px;">For constructing houses on agricultural land, official Deputy Commissioner (DC) conversion order is mandatory.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="js/land-utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Search & Cadastral Map Explorer | Bhoomi99 (ಭೂಮಿ99)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Leaflet.js CSS for Interactive Map & Survey Polygons -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .search-nav-bar {
+      background:#fff;
+      border-bottom:1px solid var(--border-color);
+      padding:0.75rem 1.25rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <div class="nav-left">
+        <a href="index.html" class="brand-logo"></a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link active">Search & Map</a></li>
+        <li><a href="trust-tools.html" class="nav-link">E-Swathu & Tools</a></li>
+        <li><a href="pricing.html" class="nav-link">Pricing Plans</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        </div>
+        <div id="navAuthBox"></div>
+        <a href="post-property.html" class="btn btn-post btn-sm">
+          <i class="fa-solid fa-plus"></i> <span data-i18n="postPropertyBtn">+ Post Free</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Split View: Filters Sidebar | Property Cards Feed | Live Cadastral Leaflet Map -->
+  <div class="search-page-layout">
+    
+    <!-- 1. Filters Sidebar -->
+    <aside class="search-filters-sidebar">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+        <h3 style="font-size:1.1rem; font-weight:800;"><i class="fa-solid fa-sliders"></i> Filters</h3>
+        <button class="btn btn-outline btn-sm" onclick="BhoomiSearch.resetFilters()" style="padding:2px 8px; font-size:0.75rem;">Reset All</button>
+      </div>
+
+      <!-- Quick Search Text -->
+      <div class="filter-group">
+        <label class="filter-title">Keyword / Survey No</label>
+        <div class="search-input-group">
+          <input type="text" id="searchQueryInput" class="search-field" placeholder="Survey No, village, place..." oninput="BhoomiSearch.currentFilters.query = this.value; BhoomiSearch.applyFilters();">
+        </div>
+      </div>
+
+      <!-- Highlighted Toggle -->
+      <div class="filter-group" style="background:var(--gold-subtle); padding:0.85rem; border-radius:var(--radius-md); border:1px solid #fcd34d;">
+        <label style="display:flex; align-items:center; gap:0.6rem; cursor:pointer; font-weight:700; font-size:0.85rem; color:#92400e;">
+          <input type="checkbox" id="filterVerifiedOnly" style="width:18px; height:18px; accent-color:#d97706;">
+          <span><i class="fa-solid fa-award"></i> Highlighted 5/5 Legal Only</span>
+        </label>
+        <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">RTC + Mutation + Family Tree + NA/E-Swathu + House Number</div>
+      </div>
+
+      <!-- Place Filter -->
+      <div class="filter-group">
+        <label class="filter-title">Taluk / Coastal Place</label>
+        <select id="filterPlace" class="form-control" style="font-weight:600;">
+          <option value="all">All Coastal Karnataka</option>
+          <option value="Honnavar">Honnavar (ಹೊನ್ನಾವರ)</option>
+          <option value="Bhatkal">Bhatkal (ಭಟ್ಕಳ)</option>
+          <option value="Udupi">Udupi (ಉಡುಪಿ)</option>
+          <option value="Kumta">Kumta (ಕುಮಟಾ)</option>
+          <option value="Karwar">Karwar (ಕಾರವಾರ)</option>
+          <option value="Kundapura">Kundapura (ಕುಂದಾಪುರ)</option>
+          <option value="Sirsi">Sirsi (ಶಿರಸಿ)</option>
+          <option value="Mangaluru">Mangaluru (ಮಂಗಳೂರು)</option>
+        </select>
+      </div>
+
+      <!-- Property Type Filter -->
+      <div class="filter-group">
+        <label class="filter-title">Property Category</label>
+        <select id="filterType" class="form-control" style="font-weight:600;">
+          <option value="all">All Property Types</option>
+          <option value="agricultural">Agricultural & Plantation</option>
+          <option value="residential_plot">Residential Plot / Site</option>
+          <option value="commercial">Commercial Land / NH Plot</option>
+          <option value="villa_house">Independent House / Villa</option>
+        </select>
+      </div>
+
+      <!-- Khata Type Filter (Karnataka Specific) -->
+      <div class="filter-group">
+        <label class="filter-title">Khata & Title Status</label>
+        <select id="filterKhata" class="form-control" style="font-weight:600;">
+          <option value="all">All Khata Types</option>
+          <option value="RTC">Agricultural RTC / Pahani</option>
+          <option value="11A">E-Swathu 11A (Panchayat Approved)</option>
+          <option value="11B">Form 11B (Gram Panchayat)</option>
+          <option value="DC_CONVERTED">DC Converted Non-Agri</option>
+          <option value="A_KHATA">Municipal A-Khata</option>
+        </select>
+      </div>
+
+      <!-- Budget Max Slider -->
+      <div class="filter-group">
+        <div class="filter-title">
+          <span>Max Budget</span>
+          <span id="budgetSliderLabel" style="color:var(--primary-dark); font-weight:800;">₹5.00 Cr</span>
+        </div>
+        <input type="range" id="filterBudgetSlider" min="1000000" max="50000000" step="500000" value="50000000" style="width:100%; accent-color:var(--primary); cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+          <span>₹10 Lakhs</span>
+          <span>₹5+ Crores</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. Search Results List Feed -->
+    <main class="search-results-list">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
+        <div>
+          <h2 id="resultsCount" style="font-size:1.25rem; font-weight:800;">Loading Properties...</h2>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Real-time Cadastral Listings in Karnataka</div>
+        </div>
+        <div class="unit-toggle-group">
+          <button type="button" class="unit-toggle-btn" data-unit="sqft">Sq. Ft.</button>
+          <button type="button" class="unit-toggle-btn" data-unit="gunta">Gunta</button>
+          <button type="button" class="unit-toggle-btn active" data-unit="acre">Acre</button>
+        </div>
+      </div>
+
+      <div id="propertiesGrid" class="properties-grid" style="grid-template-columns: 1fr;">
+        <!-- Injected by search.js -->
+      </div>
+    </main>
+
+    <!-- 3. Interactive Leaflet Map with Survey Boundary Polygons -->
+    <section class="search-map-container">
+      <div id="leafletMap"></div>
+      <div style="position:absolute; bottom:15px; left:15px; z-index:900; background:rgba(255,255,255,0.95); padding:8px 12px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.2); font-size:0.75rem; font-weight:700; border:1px solid #cbd5e1;">
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+          <span style="display:inline-block; width:12px; height:12px; background:#10b981; border:1px solid #047857; border-radius:2px;"></span>
+          <span>Verified Survey Boundary</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="display:inline-block; width:12px; height:12px; background:#f59e0b; border:1px solid #d97706; border-radius:2px;"></span>
+          <span>Selected Plot Cadastre</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Core Logic Scripts -->
+  <script src="js/land-utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

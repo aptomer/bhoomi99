@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details | Bhoomi99 (ಭೂಮಿ99)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+    .gallery-main {
+      width: 100%;
+      height: 400px;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      margin-bottom: 0.75rem;
+    }
+    .gallery-thumbs {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    .gallery-thumb-item {
+      width: 100px;
+      height: 70px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+    .gallery-thumb-item.active, .gallery-thumb-item:hover {
+      opacity: 1;
+      border-color: var(--primary);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    .spec-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+    .spec-table td:first-child {
+      color: var(--text-muted);
+      width: 38%;
+      font-weight: 600;
+    }
+    .spec-table td:last-child {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .sticky-seller-card {
+      position: sticky;
+      top: 90px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .detail-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .gallery-main { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <div class="nav-left">
+        <a href="index.html" class="brand-logo"></a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search & Map</a></li>
+        <li><a href="trust-tools.html" class="nav-link">E-Swathu & Tools</a></li>
+        <li><a href="pricing.html" class="nav-link">Pricing Plans</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        </div>
+        <div id="navAuthBox"></div>
+        <a href="post-property.html" class="btn btn-post btn-sm">
+          <i class="fa-solid fa-plus"></i> <span data-i18n="postPropertyBtn">+ Post Property</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="propertyDetailContainer" style="padding-top:1.5rem;">
+    <div style="text-align:center; padding:5rem 0;">
+      <div style="font-size:1.35rem; font-weight:700; color:var(--text-muted);">Loading Property Details...</div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/land-utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/calculator.js"></script>
+  <script>
+    let activeProp = null;
+    let gpsMapInstance = null;
+
+    function renderPropertyDetail() {
+      const params = new URLSearchParams(window.location.search);
+      const propId = params.get('id') || 'prop-101';
+      const prop = (BhoomiApp.properties || []).find(p => p.id === propId) || (BhoomiApp.properties && BhoomiApp.properties[0]);
+      if (!prop) return;
+
+      activeProp = prop;
+      const isKn = BhoomiApp.currentLang === 'kn';
+      const displayTitle = (isKn && prop.title_kn) ? prop.title_kn : prop.title;
+      const areaSqFt = prop.area_sqft || (prop.area_acres ? prop.area_acres * 43560 : 0);
+      const conv = LandUtils.convertFromSqFt(areaSqFt);
+      const rates = LandUtils.calculateRates(prop.price, areaSqFt);
+      const isHighlighted = LandUtils.isHighlightedProperty(prop);
+      const unit = BhoomiApp.currentUnit || 'acre';
+      const reviews = prop.reviews || [];
+      const lordCount = reviews.filter(r => r.is_lord_review).length;
+
+      const container = document.getElementById('propertyDetailContainer');
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+          <div style="font-size:0.85rem; color:var(--text-muted); display:flex; align-items:center; gap:0.5rem;">
+            <a href="index.html">Home</a> <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i>
+            <a href="search.html?place=${prop.taluk || prop.place}">${prop.taluk || prop.place}</a> <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i>
+            <span>${prop.village || ''} • Survey ${prop.survey_no || 'N/A'}</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Display Unit:</span>
+            <div class="unit-toggle-group">
+              <button type="button" class="unit-toggle-btn ${unit === 'sqft' ? 'active' : ''}" onclick="BhoomiApp.setUnit('sqft')">Sq. Ft.</button>
+              <button type="button" class="unit-toggle-btn ${unit === 'gunta' ? 'active' : ''}" onclick="BhoomiApp.setUnit('gunta')">Gunta</button>
+              <button type="button" class="unit-toggle-btn ${unit === 'acre' ? 'active' : ''}" onclick="BhoomiApp.setUnit('acre')">Acre</button>
+            </div>
+          </div>
+        </div>
+
+        ${isHighlighted ? `
+          <div class="highlighted-banner" style="border-radius:var(--radius-md); margin-bottom:1rem; padding:0.65rem 1rem;">
+            <span><i class="fa-solid fa-award"></i> HIGHLIGHTED PROPERTY — Verified RTC, Mutation, Family Tree, NA/E-Swathu & House Number (${prop.house_number})</span>
+            <span>5 / 5 Legal Attributes Complete</span>
+          </div>
+        ` : ''}
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+          <div>
+            <div style="display:flex; gap:0.5rem; margin-bottom:0.5rem; align-items:center; flex-wrap:wrap;">
+              <span class="badge badge-verified"><i class="fa-solid fa-star"></i> Rating: ${prop.property_rating || 4.5} / 5</span>
+              <span class="badge badge-top-ad"><i class="fa-regular fa-eye"></i> ${prop.property_views || 0} Property Views</span>
+              ${lordCount > 0 ? `<span class="lord-review-badge"><span class="lord-plus-mark">+</span> Lord Review (${lordCount})</span>` : ''}
+            </div>
+            <h1 style="font-size:1.8rem; font-weight:800; line-height:1.2; margin-bottom:0.4rem;">${displayTitle}</h1>
+            <div style="color:var(--text-muted); font-size:0.95rem;">
+              <i class="fa-solid fa-location-dot" style="color:var(--primary);"></i>
+              ${prop.village || ''}, Taluk: <strong>${prop.taluk || prop.place}</strong>, Region: <strong>${prop.region || prop.district}</strong> — PIN: <strong>${prop.pincode}</strong>
+            </div>
+          </div>
+
+          <div style="text-align:right;">
+            <div style="font-size:2.1rem; font-weight:800; color:var(--primary-dark);">${LandUtils.formatINR(prop.price, true)}</div>
+            <div style="font-size:0.95rem; font-weight:700; color:var(--accent-dark);">Selected Area: ${LandUtils.formatArea(areaSqFt, unit)}</div>
+          </div>
+        </div>
+
+        <!-- Front-End Dynamic Rate Breakdown Cards -->
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; margin-bottom:1.5rem;">
+          <div style="background:#fff; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:1rem;">
+            <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">QUOTED PRICE</div>
+            <div style="font-size:1.25rem; font-weight:800; color:var(--primary-dark);">${LandUtils.formatINR(prop.price)}</div>
+          </div>
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:var(--radius-md); padding:1rem;">
+            <div style="font-size:0.75rem; color:#1e40af; font-weight:700;">RATE PER SQ. FT.</div>
+            <div style="font-size:1.25rem; font-weight:800; color:#1d4ed8;">${rates.formatted.sqft}</div>
+          </div>
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:var(--radius-md); padding:1rem;">
+            <div style="font-size:0.75rem; color:#1e40af; font-weight:700;">RATE PER GUNTA (1,089 sqft)</div>
+            <div style="font-size:1.25rem; font-weight:800; color:#1d4ed8;">${rates.formatted.gunta}</div>
+          </div>
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:var(--radius-md); padding:1rem;">
+            <div style="font-size:0.75rem; color:#1e40af; font-weight:700;">RATE PER ACRE (40 Guntas)</div>
+            <div style="font-size:1.25rem; font-weight:800; color:#1d4ed8;">${rates.valid ? LandUtils.formatINR(rates.pricePerAcre, true) + ' / Acre' : 'N/A'}</div>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <!-- Land Photos Gallery -->
+            <div class="detail-card">
+              <img id="mainGalleryImg" src="${prop.images[0]}" class="gallery-main" alt="${displayTitle}">
+              <div class="gallery-thumbs">
+                ${prop.images.map((img, i) => `
+                  <img src="${img}" class="gallery-thumb-item ${i === 0 ? 'active' : ''}" onclick="document.getElementById('mainGalleryImg').src='${img}'; document.querySelectorAll('.gallery-thumb-item').forEach(t=>t.classList.remove('active')); this.classList.add('active');">
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Border Trees & Agricultural Information -->
+            <div class="detail-card" style="background:#f0fdf4; border-color:#86efac;">
+              <h3 style="font-size:1.15rem; font-weight:800; color:#14532d; margin-bottom:0.75rem;">
+                <i class="fa-solid fa-tree"></i> Border Trees & Agricultural Information
+              </h3>
+              <p style="font-size:0.9rem; color:#166534; margin-bottom:0.6rem;">
+                <strong>Border Trees:</strong> ${prop.border_trees_info || 'Standard survey stone boundaries.'}
+              </p>
+              <p style="font-size:0.9rem; color:#166534;">
+                <strong>Agricultural Notes:</strong> ${prop.agricultural_notes || prop.description}
+              </p>
+            </div>
+
+            <!-- Cadastral & Legal Verification Table -->
+            <div class="detail-card">
+              <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:0.75rem;">
+                <i class="fa-solid fa-stamp" style="color:var(--primary);"></i> Legal Attributes & Area Breakdown
+              </h3>
+              <table class="spec-table">
+                <tbody>
+                  <tr><td>Area Breakdown</td><td>${Math.round(conv.sqft).toLocaleString('en-IN')} Sq. Ft. = ${conv.guntas.toFixed(2)} Guntas = ${conv.acres.toFixed(3)} Acres</td></tr>
+                  <tr><td>RTC / Pahani</td><td>${prop.rtc_flag ? '<span class="legal-pill">✓ Available</span>' : '<span class="legal-pill missing">✕ Not Uploaded</span>'}</td></tr>
+                  <tr><td>Mutation (MR)</td><td>${prop.mutation_flag ? '<span class="legal-pill">✓ Available</span>' : '<span class="legal-pill missing">✕ Not Uploaded</span>'}</td></tr>
+                  <tr><td>Family Tree (Vamshavruksha)</td><td>${prop.family_tree_flag ? '<span class="legal-pill">✓ Available</span>' : '<span class="legal-pill missing">✕ Not Uploaded</span>'}</td></tr>
+                  <tr><td>Non-Agricultural / E-Swathu</td><td>${prop.non_agri_eswathu_flag ? '<span class="legal-pill">✓ Approved</span>' : '<span class="legal-pill missing">✕ Agricultural Only</span>'}</td></tr>
+                  <tr><td>House Number</td><td>${prop.house_number ? `<strong>${prop.house_number}</strong>` : '<span style="color:var(--text-muted);">None</span>'}</td></tr>
+                  <tr><td>Survey Number</td><td>${prop.survey_no || 'N/A'} (Hissa: ${prop.hissa_no || 'Main'})</td></tr>
+                </tbody>
+              </table>
+
+              <div style="margin-top:1rem;">
+                <strong style="font-size:0.85rem;">Uploaded Seller Documents:</strong>
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+                  ${(prop.documents || []).map(d => `
+                    <span class="legal-pill"><i class="fa-solid fa-file-pdf"></i> ${d.type} (${d.status})</span>
+                  `).join('') || '<span style="font-size:0.8rem; color:var(--text-muted);">No documents attached yet.</span>'}
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive GPS Pin Map -->
+            <div class="detail-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                <h3 style="font-size:1.15rem; font-weight:800;"><i class="fa-solid fa-location-crosshairs" style="color:var(--danger);"></i> GPS Pin Location</h3>
+                <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Lat: ${prop.lat}, Lng: ${prop.lng}</span>
+              </div>
+              <div id="detailGpsMap" style="height:280px; border-radius:var(--radius-md); border:1px solid var(--border-color);"></div>
+            </div>
+
+            <!-- Lord Review (+) & Buyer Reviews -->
+            <div class="detail-card">
+              <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:1rem;">
+                <i class="fa-solid fa-comments" style="color:var(--accent);"></i> Buyer Ratings & Lord Reviews (+)
+              </h3>
+
+              <div id="reviewsListBox" style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.5rem;">
+                ${reviews.map(r => `
+                  <div style="padding:1rem; border-radius:var(--radius-md); border:1px solid ${r.is_lord_review ? '#a78bfa' : 'var(--border-color)'}; background:${r.is_lord_review ? '#f5f3ff' : 'var(--bg-body)'};">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                      <strong>${r.reviewer}</strong>
+                      <div style="display:flex; align-items:center; gap:0.5rem;">
+                        ${r.is_lord_review ? `<span class="lord-review-badge"><span class="lord-plus-mark">+</span> Lord Review</span>` : ''}
+                        <span style="font-weight:800; color:var(--gold);">★ ${r.rating}/5</span>
+                      </div>
+                    </div>
+                    <p style="font-size:0.875rem; color:#334155;">${r.text}</p>
+                  </div>
+                `).join('') || '<p style="font-size:0.875rem; color:var(--text-muted);">No reviews yet. Be the first verified Buyer to review!</p>'}
+              </div>
+
+              <form onsubmit="submitPropertyReview(event)" style="border-top:1px solid var(--border-color); padding-top:1rem;">
+                <h4 style="font-size:0.95rem; font-weight:800; margin-bottom:0.75rem;">Submit Rating / Lord Review (+)</h4>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Rating (1 to 5)</label>
+                    <select id="revRating" class="form-control">
+                      <option value="5">5 - Excellent Verified Property</option>
+                      <option value="4">4 - Very Good</option>
+                      <option value="3">3 - Average</option>
+                      <option value="2">2 - Below Average</option>
+                      <option value="1">1 - Poor</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="display:flex; align-items:center; padding-top:1.25rem;">
+                    <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-weight:700; color:#4f46e5;">
+                      <input type="checkbox" id="revIsLord" style="width:18px; height:18px; accent-color:#4f46e5;">
+                      <span>Mark as Lord Review (<span class="lord-plus-mark">+</span> Highlight)</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <textarea id="revText" class="form-control" rows="2" required placeholder="Share your on-site / legal document verification feedback..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-accent">Submit Review</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Sticky Seller Card -->
+          <div>
+            <div class="sticky-seller-card">
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+                <div style="width:48px; height:48px; border-radius:50%; background:var(--primary-subtle); color:var(--primary-dark); display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:800;">
+                  ${prop.seller_name.charAt(0)}
+                </div>
+                <div>
+                  <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Listed by Seller</div>
+                  <h3 style="font-size:1.15rem; font-weight:800;">${prop.seller_name}</h3>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                <button class="btn btn-whatsapp btn-lg" onclick="BhoomiApp.directWhatsAppConnect('${prop.id}')" style="width:100%;">
+                  <i class="fa-brands fa-whatsapp"></i> WhatsApp Seller
+                </button>
+                <button class="btn btn-primary btn-lg" onclick="BhoomiApp.openLeadModal('${prop.id}')" style="width:100%;">
+                  <i class="fa-solid fa-phone"></i> Contact Seller
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      initDetailGpsMap(prop.lat, prop.lng, prop.title);
+    }
+
+    function initDetailGpsMap(lat, lng, title) {
+      if (typeof L === 'undefined') return;
+      const el = document.getElementById('detailGpsMap');
+      if (!el) return;
+      if (gpsMapInstance) {
+        gpsMapInstance.remove();
+      }
+      gpsMapInstance = L.map('detailGpsMap').setView([lat, lng], 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+      }).addTo(gpsMapInstance);
+      L.marker([lat, lng]).addTo(gpsMapInstance)
+        .bindPopup(`<strong>${title}</strong><br>GPS: ${lat}, ${lng}`)
+        .openPopup();
+    }
+
+    function submitPropertyReview(e) {
+      e.preventDefault();
+      if (!BhoomiApp.requireAuth(['Buyer', 'Seller', 'Admin'], 'submit a property review')) return;
+      if (!activeProp) return;
+
+      const rating = parseInt(document.getElementById('revRating').value, 10);
+      const isLord = document.getElementById('revIsLord').checked;
+      const text = document.getElementById('revText').value.trim();
+
+      const stats = JSON.parse(localStorage.getItem('bhoomi_prop_stats') || '{}');
+      if (!stats[activeProp.id]) stats[activeProp.id] = { extraViews: 0, reviews: [] };
+      stats[activeProp.id].reviews.unshift({
+        reviewer: BhoomiApp.user.name,
+        rating,
+        text,
+        is_lord_review: isLord,
+        plus_mark: isLord ? '+' : null,
+        created_at: new Date().toISOString().slice(0, 10)
+      });
+      localStorage.setItem('bhoomi_prop_stats', JSON.stringify(stats));
+
+      BhoomiApp.showToast(isLord ? 'Lord Review (+) submitted!' : 'Review submitted!', 'success');
+      BhoomiApp.loadProperties();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener('propertiesLoaded', renderPropertyDetail);
+      window.addEventListener('unitChanged', renderPropertyDetail);
+      window.addEventListener('languageChanged', renderPropertyDetail);
+      renderPropertyDetail();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "districts": [
+    {
+      "name": "Uttara Kannada",
+      "name_kn": "ಉತ್ತರ ಕನ್ನಡ",
+      "taluks": [
+        "Honnavar",
+        "Bhatkal",
+        "Kumta",
+        "Karwar",
+        "Ankola",
+        "Sirsi",
+        "Siddapur",
+        "Yellapur",
+        "Dandeli",
+        "Haliyal",
+        "Joida"
+      ],
+      "popular_places": ["Honnavar", "Bhatkal", "Kumta", "Karwar", "Gokarna", "Murudeshwar", "Sirsi"]
+    },
+    {
+      "name": "Udupi",
+      "name_kn": "ಉಡುಪಿ",
+      "taluks": [
+        "Udupi",
+        "Kundapura",
+        "Karkala",
+        "Brahmavara",
+        "Kaup",
+        "Byndoor",
+        "Hebri"
+      ],
+      "popular_places": ["Udupi", "Kundapura", "Manipal", "Malpe", "Kaup", "Karkala", "Byndoor"]
+    },
+    {
+      "name": "Dakshina Kannada",
+      "name_kn": "ದಕ್ಷಿಣ ಕನ್ನಡ",
+      "taluks": [
+        "Mangaluru",
+        "Bantwal",
+        "Puttur",
+        "Belthangady",
+        "Sullia",
+        "Moodabidri",
+        "Kadaba"
+      ],
+      "popular_places": ["Mangaluru", "Surathkal", "Puttur", "Moodabidri"]
+    },
+    {
+      "name": "Shivamogga",
+      "name_kn": "ಶಿವಮೊಗ್ಗ",
+      "taluks": ["Shivamogga", "Sagar", "Thirthahalli", "Soraba", "Shikaripura", "Bhadravati", "Hosanagara"],
+      "popular_places": ["Shivamogga", "Sagar", "Jog Falls", "Thirthahalli"]
+    },
+    {
+      "name": "Bengaluru Urban",
+      "name_kn": "ಬೆಂಗಳೂರು ನಗರ",
+      "taluks": ["Bengaluru North", "Bengaluru South", "Bengaluru East", "Anekal"],
+      "popular_places": ["Whitefield", "Electronic City", "Yelahanka", "Sarjapur", "Devanahalli"]
+    }
+  ],
+  "khata_types": [
+    {"id": "RTC", "name": "Agricultural RTC / Pahani", "name_kn": "ಕೃಷಿ ಆರ್‌ಟಿಸಿ / ಪಹಣಿ", "desc": "Clean Revenue Pahani (Form 16) with clear title"},
+    {"id": "11A", "name": "E-Swathu 11A", "name_kn": "ಇ-ಸ್ವತ್ತು 11ಎ", "desc": "Gram Panchayat approved converted/habited site with Form 9 & 11A"},
+    {"id": "11B", "name": "E-Swathu 11B", "name_kn": "ಇ-ಸ್ವತ್ತು 11ಬಿ", "desc": "Property with Form 11B (Tax paid, unapproved layout / regularized)"},
+    {"id": "A_KHATA", "name": "Municipal A-Khata", "name_kn": "ನಗರಸಭೆ ಎ-ಖಾತಾ", "desc": "Town municipality/city corporation certified clean khata"},
+    {"id": "B_KHATA", "name": "Municipal B-Khata", "name_kn": "ನಗರಸಭೆ ಬಿ-ಖಾತಾ", "desc": "Tax assessment register extract with municipal registry"},
+    {"id": "DC_CONVERTED", "name": "DC Converted Land", "name_kn": "ಡಿಸಿ ಕನ್ವರ್ಟೆಡ್ ಭೂಮಿ", "desc": "Deputy Commissioner non-agricultural land conversion order issued"}
+  ],
+  "property_types": [
+    {"id": "agricultural", "name": "Agricultural Land / Plantation", "name_kn": "ಕೃಷಿ ಭೂಮಿ / ತೋಟ"},
+    {"id": "residential_plot", "name": "Residential Plot / Site", "name_kn": "ವಸತಿ ನಿವೇಶನ"},
+    {"id": "commercial", "name": "Commercial Land / NH Plot", "name_kn": "ವಾಣಿಜ್ಯ ಭೂಮಿ"},
+    {"id": "beachside", "name": "Coastal / Beachside Plot", "name_kn": "ಕರಾವಳಿ / ಬೀಚ್ ಸೈಟ್"},
+    {"id": "villa_house", "name": "Independent House / Villa", "name_kn": "ಮನೆ / ವಿಲ್ಲಾ"}
+  ]
+}

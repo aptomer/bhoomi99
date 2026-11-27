@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhoomi99 | Karnataka's Premier Land & Property Exchange (ಭೂಮಿ99)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement">
+    <div class="container announcement-inner">
+      <div class="announcement-badges">
+        <span class="announcement-badge"><i class="fa-solid fa-shield-halved"></i> RTC & Mutation Verified Land Portal</span>
+        <span class="announcement-badge"><i class="fa-solid fa-file-contract"></i> E-Swathu 11A / 11B Ready</span>
+        <span class="announcement-badge"><i class="fa-solid fa-map-location-dot"></i> Coastal Karnataka Focus: Honnavar • Bhatkal • Udupi</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <span style="font-size:0.775rem;">Support: +91 80 2345 6789</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <div class="nav-left">
+        <a href="index.html" class="brand-logo">
+          <!-- Logo generated via app.js -->
+        </a>
+
+        <div class="nav-location-picker" onclick="window.location.href='search.html'">
+          <i class="fa-solid fa-location-dot" style="color:var(--primary);"></i>
+          <span>Uttara Kannada & Udupi</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:0.7rem; color:var(--text-muted);"></i>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search & Map</a></li>
+        <li><a href="trust-tools.html" class="nav-link">E-Swathu & Tools</a></li>
+        <li><a href="pricing.html" class="nav-link">Pricing Plans</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Bilingual English / Kannada Switcher -->
+        <div class="lang-switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        </div>
+
+        <!-- User Authentication Status Box -->
+        <div id="navAuthBox"></div>
+
+        <!-- Post Property CTA Button -->
+        <a href="post-property.html" class="btn btn-post btn-sm">
+          <i class="fa-solid fa-plus"></i> <span data-i18n="postPropertyBtn">+ Post Free Property</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with 99acres-Style Search Bar -->
+  <section class="hero-section">
+    <div class="hero-bg-pattern"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-circle-check" style="color:#fde047;"></i>
+        <span>100% Survey Number & Cadastral Transparency</span>
+      </div>
+      <h1 class="hero-title" data-i18n="heroTitle">
+        Find Verified Land & Homes Across Karnataka
+      </h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        Explore surveyed agricultural lands, E-Swathu 11A/11B approved plots, and prime coastal properties with authentic RTC and Pahani verification.
+      </p>
+
+      <!-- 99acres Style Search Card -->
+      <div class="search-widget-card">
+        <div class="search-tabs">
+          <button type="button" class="search-tab-btn active" onclick="setSearchType('agricultural', this)" data-i18n="agricultural">Agricultural & Plantations</button>
+          <button type="button" class="search-tab-btn" onclick="setSearchType('residential_plot', this)" data-i18n="buyLand">Residential Plots</button>
+          <button type="button" class="search-tab-btn" onclick="setSearchType('commercial', this)" data-i18n="commercial">Commercial NH Plots</button>
+          <button type="button" class="search-tab-btn" onclick="setSearchType('villa_house', this)" data-i18n="buyHomes">Houses & Villas</button>
+        </div>
+
+        <form id="heroSearchForm" class="search-form-row">
+          <div class="search-input-group">
+            <span class="input-label">Location / Landmark</span>
+            <input type="text" id="heroSearchInput" class="search-field" placeholder="Honnavar, Bhatkal, Udupi, Kumta..." data-i18n="searchPlaceholder">
+          </div>
+
+          <div class="search-input-group">
+            <span class="input-label">Place / Taluk</span>
+            <select id="heroPlaceSelect" class="search-field" style="cursor:pointer;">
+              <option value="all">All Coastal Karnataka</option>
+              <option value="Honnavar">Honnavar (ಹೊನ್ನಾವರ)</option>
+              <option value="Bhatkal">Bhatkal (ಭಟ್ಕಳ)</option>
+              <option value="Udupi">Udupi (ಉಡುಪಿ)</option>
+              <option value="Kumta">Kumta (ಕುಮಟಾ)</option>
+              <option value="Karwar">Karwar (ಕಾರವಾರ)</option>
+              <option value="Kundapura">Kundapura (ಕುಂದಾಪುರ)</option>
+              <option value="Sirsi">Sirsi (ಶಿರಸಿ)</option>
+              <option value="Mangaluru">Mangaluru (ಮಂಗಳೂರು)</option>
+            </select>
+          </div>
+
+          <div class="search-input-group">
+            <span class="input-label" data-i18n="khataLabel">Khata Type</span>
+            <select id="heroKhataSelect" class="search-field" style="cursor:pointer;">
+              <option value="all">Any Khata</option>
+              <option value="RTC">Agricultural RTC (Pahani)</option>
+              <option value="11A">E-Swathu 11A (Panchayat)</option>
+              <option value="11B">Form 11B</option>
+              <option value="DC_CONVERTED">DC Converted Land</option>
+              <option value="A_KHATA">Municipal A-Khata</option>
+            </select>
+          </div>
+
+          <div class="search-input-group">
+            <span class="input-label" data-i18n="budget">Budget Range</span>
+            <select id="heroBudgetSelect" class="search-field" style="cursor:pointer;">
+              <option value="all">Any Budget</option>
+              <option value="2500000">Up to ₹25 Lakhs</option>
+              <option value="5000000">Up to ₹50 Lakhs</option>
+              <option value="10000000">Up to ₹1 Crore</option>
+              <option value="25000000">Up to ₹2.5 Crores</option>
+              <option value="50000000">Above ₹2.5 Crores</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary search-btn-hero">
+            <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="searchBtn">Search</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick Place Filters -->
+      <div class="quick-places-row">
+        <span style="opacity:0.85; font-size:0.8rem;">Popular Hotspots:</span>
+        <a href="search.html?place=Honnavar" class="quick-place-chip">Honnavar (ಹೊನ್ನಾವರ)</a>
+        <a href="search.html?place=Bhatkal" class="quick-place-chip">Bhatkal (ಭಟ್ಕಳ)</a>
+        <a href="search.html?place=Udupi" class="quick-place-chip">Udupi (ಉಡುಪಿ)</a>
+        <a href="search.html?place=Kumta" class="quick-place-chip">Kumta (ಕುಮಟಾ)</a>
+        <a href="search.html?place=Kundapura" class="quick-place-chip">Kundapura (ಕುಂದಾಪುರ)</a>
+        <a href="search.html?place=Karwar" class="quick-place-chip">Karwar (ಕಾರವಾರ)</a>
+        <a href="search.html?place=Sirsi" class="quick-place-chip">Sirsi (ಶಿರಸಿ)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 2 Trust Features Bar -->
+  <section class="trust-bar-section">
+    <div class="container trust-features-grid">
+      <div class="trust-feature-item">
+        <div class="trust-icon-box"><i class="fa-solid fa-map"></i></div>
+        <div class="trust-text">
+          <h4>Survey Boundary Map</h4>
+          <p>Every plot verified with actual Survey No & Hissa boundary polygon on map.</p>
+        </div>
+      </div>
+      <div class="trust-feature-item">
+        <div class="trust-icon-box"><i class="fa-solid fa-stamp"></i></div>
+        <div class="trust-text">
+          <h4>RTC & Mutation Checked</h4>
+          <p>Physical in-person verification of Bhoomi revenue extract & mutation register.</p>
+        </div>
+      </div>
+      <div class="trust-feature-item">
+        <div class="trust-icon-box"><i class="fa-solid fa-building-circle-check"></i></div>
+        <div class="trust-text">
+          <h4>E-Swathu 11A Status</h4>
+          <p>Instant verification of Form 9/11 for Gram Panchayat residential layouts.</p>
+        </div>
+      </div>
+      <div class="trust-feature-item">
+        <div class="trust-icon-box"><i class="fa-brands fa-whatsapp" style="color:#25d366;"></i></div>
+        <div class="trust-text">
+          <h4>Direct SMS & WhatsApp Leads</h4>
+          <p>Zero brokerage leakage. Connect directly with owners, verified agents & builders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Verified Properties Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <div style="font-size:0.8rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.05em;">Handpicked & Cadastral Audited</div>
+          <h2>Featured Properties in Uttara Kannada & Udupi</h2>
+          <p>Highlighted properties have all 5: RTC, Mutation, Family Tree, NA/E-Swathu & House Number.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Area Unit:</span>
+            <div class="unit-toggle-group">
+              <button type="button" class="unit-toggle-btn" data-unit="sqft">Sq. Ft.</button>
+              <button type="button" class="unit-toggle-btn" data-unit="gunta">Gunta</button>
+              <button type="button" class="unit-toggle-btn active" data-unit="acre">Acre</button>
+            </div>
+          </div>
+          <a href="search.html" class="btn btn-outline-primary">
+            Explore All Listings <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Real-time dynamic properties grid -->
+      <div id="propertiesGrid" class="properties-grid">
+        <!-- Rendered by js/search.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Interactive Land Tools (EMI, E-Swathu, Land Converter) -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header" style="text-align:center; display:block; margin-bottom:2.5rem;">
+        <div style="font-size:0.8rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.05em;">Investor & Buyer Toolkit</div>
+        <h2>Karnataka Land & Financial Calculators</h2>
+        <p>Essential utilities for evaluating site boundaries, loan EMIs, and revenue documentation.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.75rem;">
+        <!-- Card 1: E-Swathu Checker Preview -->
+        <div style="background:#fff; border-radius:var(--radius-lg); padding:1.75rem; border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
+          <div style="width:44px; height:44px; border-radius:10px; background:var(--primary-subtle); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:1.25rem; margin-bottom:1rem;">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:0.5rem;">E-Swathu Status Checker</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.25rem;">
+            Verify whether a rural or panchayat plot has valid Form 9 & 11A issued by the Karnataka RDPR.
+          </p>
+          <a href="trust-tools.html#eswathu" class="btn btn-outline-primary btn-sm" style="width:100%;">
+            Check E-Swathu Status <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 2: Land Unit Converter -->
+        <div style="background:#fff; border-radius:var(--radius-lg); padding:1.75rem; border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
+          <div style="width:44px; height:44px; border-radius:10px; background:var(--accent-subtle); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.25rem; margin-bottom:1rem;">
+            <i class="fa-solid fa-ruler-combined"></i>
+          </div>
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:0.5rem;">Karnataka Land Converter</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.25rem;">
+            Seamless 2-way conversion between Guntas, Acres, Cents, Bighas, and Square Feet.
+          </p>
+          <a href="trust-tools.html#converter" class="btn btn-outline btn-sm" style="width:100%;">
+            Open Land Converter <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 3: EMI Calculator -->
+        <div style="background:#fff; border-radius:var(--radius-lg); padding:1.75rem; border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
+          <div style="width:44px; height:44px; border-radius:10px; background:var(--gold-subtle); color:var(--gold); display:flex; align-items:center; justify-content:center; font-size:1.25rem; margin-bottom:1rem;">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:0.5rem;">Land & Home Loan EMI</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.25rem;">
+            Calculate monthly installments and total interest with current Karnataka bank interest rates.
+          </p>
+          <a href="trust-tools.html#emi" class="btn btn-outline btn-sm" style="width:100%;">
+            Calculate EMI <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monetization Plans Preview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" style="text-align:center; display:block; margin-bottom:2.5rem;">
+        <div style="font-size:0.8rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.05em;">Monetization & Partner Packages</div>
+        <h2>Sell or Rent 10x Faster with Bhoomi99</h2>
+        <p>Transparent pricing tailored for individual owners, licensed coastal agents, and developers.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free Plan -->
+        <div class="pricing-card">
+          <div class="plan-title">Free Listing</div>
+          <div class="plan-subtitle">Perfect for individual owners selling 1 property</div>
+          <div class="plan-price-block">
+            <span class="plan-price">₹0</span>
+            <span class="plan-price-period">/ 30 Days</span>
+          </div>
+          <ul class="plan-features-list">
+            <li class="plan-feature-item"><span class="check-icon">✓</span> 1 Property Listing Free</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> Survey No & Khata Display</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> Direct Buyer WhatsApp inquiries</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> 30-day listing validity</li>
+          </ul>
+          <a href="post-property.html" class="btn btn-outline" style="width:100%;">Post Free Property</a>
+        </div>
+
+        <!-- Owner Boost Pack -->
+        <div class="pricing-card featured-plan">
+          <div class="popular-ribbon">Most Popular for Owners</div>
+          <div class="plan-title">Owner Boost</div>
+          <div class="plan-subtitle">Maximum visibility & verified trust badge</div>
+          <div class="plan-price-block">
+            <span class="plan-price">₹999</span>
+            <span class="plan-price-period">/ 90 Days</span>
+          </div>
+          <ul class="plan-features-list">
+            <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>5 Listings Quota</strong> for 90 days</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>Featured on Top</strong> of search results</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> Instant SMS + WhatsApp lead alerts</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> Verified RTC Badge on listing</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> Boundary Polygon on Map</li>
+          </ul>
+          <a href="pricing.html?plan=owner_pro" class="btn btn-primary" style="width:100%;">Choose Owner Pack</a>
+        </div>
+
+        <!-- Agent Prime -->
+        <div class="pricing-card">
+          <div class="plan-title">Agent Prime</div>
+          <div class="plan-subtitle">For local property brokers and land consultants</div>
+          <div class="plan-price-block">
+            <span class="plan-price">₹2,999</span>
+            <span class="plan-price-period">/ Month</span>
+          </div>
+          <ul class="plan-features-list">
+            <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>50 Listings / Month</strong></li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> Verified Agent Profile & Badge</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> 100 Direct Buyer Leads with phone</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> Lead CRM & WhatsApp Dispatch</li>
+            <li class="plan-feature-item"><span class="check-icon">✓</span> Micro-website for your agency</li>
+          </ul>
+          <a href="pricing.html?plan=agent_prime" class="btn btn-outline-primary" style="width:100%;">Subscribe as Agent</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehensive Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo" style="margin-bottom:1rem;">
+            <!-- Brand Logo -->
+          </div>
+          <p data-i18n="footerDesc">
+            Bhoomi99 is Karnataka's premier cadastral-verified property marketplace, bringing institutional transparency to agricultural, residential, and commercial land transactions across Uttara Kannada, Udupi, and the state.
+          </p>
+          <div style="display:flex; gap:0.75rem;">
+            <a href="#" style="color:#cbd5e1; font-size:1.2rem;"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" style="color:#cbd5e1; font-size:1.2rem;"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" style="color:#cbd5e1; font-size:1.2rem;"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" style="color:#cbd5e1; font-size:1.2rem;"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Coastal Karnataka Hotspots</h4>
+          <ul class="footer-links">
+            <li><a href="search.html?place=Honnavar">Honnavar Land & Sites</a></li>
+            <li><a href="search.html?place=Bhatkal">Bhatkal Commercial Plots</a></li>
+            <li><a href="search.html?place=Udupi">Udupi Beachside Plots</a></li>
+            <li><a href="search.html?place=Kumta">Kumta Agricultural Estates</a></li>
+            <li><a href="search.html?place=Kundapura">Kundapura Villa Sites</a></li>
+            <li><a href="search.html?place=Karwar">Karwar CMC Properties</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal & Revenue Tools</h4>
+          <ul class="footer-links">
+            <li><a href="trust-tools.html#eswathu">E-Swathu Form 9 & 11A</a></li>
+            <li><a href="trust-tools.html#rtc">Pahani (RTC) Guide</a></li>
+            <li><a href="trust-tools.html#converter">Guntas to Acres Converter</a></li>
+            <li><a href="trust-tools.html#emi">Land Loan EMI Calculator</a></li>
+            <li><a href="pricing.html">Pricing & Monetization</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Administrative Office</h4>
+          <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+            Bhoomi99 Technologies Pvt. Ltd.<br>
+            Opp. Sharavathi Bridge, NH-66,<br>
+            Honnavar, Uttara Kannada - 581334<br>
+            Karnataka, India.<br>
+            <strong>Email:</strong> contact@bhoomi99.in
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Bhoomi99 (ಭೂಮಿ99). Built for Scale, Funding & Long Term Growth.</div>
+        <div style="display:flex; gap:1.25rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="js/land-utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/search.js"></script>
+  <script>
+    function setSearchType(type, btn) {
+      document.querySelectorAll('.search-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      window.location.href = `search.html?type=${type}`;
+    }
+  </script>
+</body>
+</html>

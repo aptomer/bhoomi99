@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing & Monetization Plans | Bhoomi99 (ಭೂಮಿ99)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <div class="nav-left">
+        <a href="index.html" class="brand-logo"></a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search & Map</a></li>
+        <li><a href="trust-tools.html" class="nav-link">E-Swathu & Tools</a></li>
+        <li><a href="pricing.html" class="nav-link active">Pricing Plans</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        </div>
+        <div id="navAuthBox"></div>
+        <a href="post-property.html" class="btn btn-post btn-sm">
+          <i class="fa-solid fa-plus"></i> <span data-i18n="postPropertyBtn">+ Post Free</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="padding-top:3rem; padding-bottom:4.5rem;">
+    <div style="text-align:center; max-width:820px; margin:0 auto 3rem;">
+      <div style="font-size:0.8rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.05em;">Scalable Revenue Engine</div>
+      <h1 style="font-size:2.4rem; font-weight:800; margin-bottom:0.75rem;">Monetization & Subscription Plans</h1>
+      <p style="color:var(--text-muted); font-size:1.05rem; line-height:1.6;">
+        Designed like 99acres and MagicBricks with high-converting packages for individual land owners, registered coastal brokers, and township builders.
+      </p>
+    </div>
+
+    <!-- 4 Tiers Grid -->
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1.5rem; margin-bottom:3.5rem;">
+      
+      <!-- Tier 1: Free -->
+      <div class="pricing-card">
+        <div class="plan-title">Free Plan</div>
+        <div class="plan-subtitle">For individual owners with 1 property to sell</div>
+        <div class="plan-price-block">
+          <span class="plan-price">₹0</span>
+          <span class="plan-price-period">/ 30 Days</span>
+        </div>
+        <ul class="plan-features-list">
+          <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>1 Listing Free</strong></li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Survey No & Khata Display</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> 30 Days Visibility</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Direct WhatsApp contact</li>
+        </ul>
+        <a href="post-property.html" class="btn btn-outline" style="width:100%;">Start Free</a>
+      </div>
+
+      <!-- Tier 2: Owner Pro (₹999) -->
+      <div class="pricing-card featured-plan">
+        <div class="popular-ribbon">Most Popular</div>
+        <div class="plan-title">Owner Boost</div>
+        <div class="plan-subtitle">For owners seeking quick closing & trust badge</div>
+        <div class="plan-price-block">
+          <span class="plan-price">₹999</span>
+          <span class="plan-price-period">/ 90 Days</span>
+        </div>
+        <ul class="plan-features-list">
+          <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>5 Listings Quota</strong> for 90 days</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>Featured on Top</strong> of search feed</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Instant SMS + WhatsApp lead delivery</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Verified RTC Badge on listing</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Interactive Survey Boundary on map</li>
+        </ul>
+        <button class="btn btn-primary" onclick="openCheckout('Owner Boost Pack', 999)" style="width:100%;">Get Owner Boost</button>
+      </div>
+
+      <!-- Tier 3: Agent Prime (₹2999) -->
+      <div class="pricing-card">
+        <div class="plan-title">Agent Prime</div>
+        <div class="plan-subtitle">For local property brokers & land consultants</div>
+        <div class="plan-price-block">
+          <span class="plan-price">₹2,999</span>
+          <span class="plan-price-period">/ Month</span>
+        </div>
+        <ul class="plan-features-list">
+          <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>50 Listings / Month</strong></li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Verified Agent Profile Badge</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>100 Direct Buyer Leads</strong></li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> WhatsApp CRM dispatch integration</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Dedicated Agency microsite</li>
+        </ul>
+        <button class="btn btn-outline-primary" onclick="openCheckout('Agent Prime Monthly', 2999)" style="width:100%;">Subscribe as Agent</button>
+      </div>
+
+      <!-- Tier 4: Builder Elite (₹9999) -->
+      <div class="pricing-card">
+        <div class="plan-title">Builder Elite</div>
+        <div class="plan-subtitle">For township builders & plotted layouts</div>
+        <div class="plan-price-block">
+          <span class="plan-price">₹9,999</span>
+          <span class="plan-price-period">/ Month</span>
+        </div>
+        <ul class="plan-features-list">
+          <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>200 Listings / Month</strong></li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> <strong>Homepage Hero Banner</strong> slot</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Dedicated Relationship Manager</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Unlimited Buyer Lead dispatches</li>
+          <li class="plan-feature-item"><span class="check-icon">✓</span> Drone video embedding on listings</li>
+        </ul>
+        <button class="btn btn-outline-primary" onclick="openCheckout('Builder Elite Enterprise', 9999)" style="width:100%;">Contact Enterprise</button>
+      </div>
+
+    </div>
+
+    <!-- Extra Monetization Add-ons -->
+    <div style="background:#fff; border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow-sm);">
+      <h2 style="font-size:1.4rem; font-weight:800; margin-bottom:0.5rem;">A La Carte Visibility Boosters</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Pay per feature add-ons for instant buyer attention.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;">
+        <div style="border:1px solid var(--border-color); border-radius:var(--radius-md); padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h4 style="font-size:1.05rem; font-weight:800; color:var(--accent-dark);"><i class="fa-solid fa-bolt"></i> Top Ad Spotlight</h4>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">Pin listing at #1 spot in search results for 7 days.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openCheckout('Top Ad Spotlight', 199)">₹199</button>
+        </div>
+
+        <div style="border:1px solid var(--border-color); border-radius:var(--radius-md); padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h4 style="font-size:1.05rem; font-weight:800; color:var(--danger);"><i class="fa-solid fa-video"></i> Video Listing</h4>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">Embed 4K drone video with auto-preview badge.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openCheckout('Video Listing Showcase', 499)">₹499</button>
+        </div>
+
+        <div style="border:1px solid var(--border-color); border-radius:var(--radius-md); padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h4 style="font-size:1.05rem; font-weight:800; color:var(--primary);"><i class="fa-solid fa-shield-halved"></i> Field RTC Audit</h4>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">Our team verifies Pahani, MR and boundaries in-person.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openCheckout('In-Person RTC Verification', 1499)">₹1,499</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Simulated Payment Checkout Modal -->
+  <div id="checkoutModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:0.75rem; text-transform:uppercase; color:var(--primary); font-weight:700;">Secure 256-Bit SSL Checkout</div>
+          <div class="modal-title" id="checkoutPlanTitle">Plan Name</div>
+        </div>
+        <button class="modal-close-btn" onclick="document.getElementById('checkoutModal').classList.remove('active')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-body); padding:1rem; border-radius:var(--radius-md); margin-bottom:1.25rem;">
+          <span style="font-weight:600;">Total Payable (incl. GST):</span>
+          <span id="checkoutAmountDisplay" style="font-size:1.5rem; font-weight:800; color:var(--primary-dark);">₹0</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Payment Method</label>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <label style="display:flex; align-items:center; gap:0.6rem; padding:0.65rem; border:1px solid var(--border-color); border-radius:8px; cursor:pointer;">
+              <input type="radio" name="payMethod" checked style="accent-color:var(--primary);">
+              <strong>UPI (Google Pay / PhonePe / Paytm / BHIM)</strong>
+            </label>
+            <label style="display:flex; align-items:center; gap:0.6rem; padding:0.65rem; border:1px solid var(--border-color); border-radius:8px; cursor:pointer;">
+              <input type="radio" name="payMethod" style="accent-color:var(--primary);">
+              <span>Debit / Credit Card (Visa, MasterCard, RuPay)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:0.6rem; padding:0.65rem; border:1px solid var(--border-color); border-radius:8px; cursor:pointer;">
+              <input type="radio" name="payMethod" style="accent-color:var(--primary);">
+              <span>NetBanking (SBI, Canara, HDFC, ICICI, Karnataka Bank)</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-lg" style="width:100%; margin-top:1.25rem;" onclick="processPayment()">
+          <i class="fa-solid fa-lock"></i> Pay Securely Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="js/land-utils.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentPlanPrice = 0;
+    let currentPlanName = '';
+
+    function openCheckout(name, price) {
+      currentPlanName = name;
+      currentPlanPrice = price;
+      document.getElementById('checkoutPlanTitle').innerText = name;
+      document.getElementById('checkoutAmountDisplay').innerText = '₹' + price.toLocaleString('en-IN');
+      document.getElementById('checkoutModal').classList.add('active');
+    }
+
+    function processPayment() {
+      document.getElementById('checkoutModal').classList.remove('active');
+      BhoomiApp.showToast(`🎉 Payment of ₹${currentPlanPrice} Successful! ${currentPlanName} activated instantly.`, 'success');
+    }
+  </script>
+</body>
+</html>

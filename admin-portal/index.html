@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhoomi99 Admin Control Center — Authorized Access Only</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #ffffff;
+      --border: #334155;
+      --primary: #10b981;
+      --primary-dark: #047857;
+      --accent: #3b82f6;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    /* Authorized Admin Login Gate */
+    .admin-login-screen {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .admin-login-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2.25rem;
+      width: 100%;
+      max-width: 430px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.35rem; color: #334155; }
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.9rem;
+    }
+    .form-control:focus { outline: none; border-color: #047857; box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.65rem 1.2rem; border-radius: 8px; font: inherit; font-weight: 700; font-size: 0.875rem;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary { background: #047857; color: #fff; }
+    .btn-primary:hover { background: #064e3b; }
+    .btn-outline { background: #fff; border-color: #cbd5e1; color: #334155; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.78rem; }
+
+    /* Admin Dashboard Shell */
+    .admin-topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 1.75rem; }
+    .stat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; }
+    .stat-val { font-size: 1.9rem; font-weight: 800; color: #064e3b; margin: 0.25rem 0; }
+    .panel-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; overflow-x: auto; }
+    .tab-nav { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .tab-btn { padding: 0.6rem 1.1rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; color: #475569; }
+    .tab-btn.active { background: #047857; color: #fff; border-color: #047857; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th { text-align: left; padding: 0.75rem; border-bottom: 2px solid #e2e8f0; font-size: 0.72rem; text-transform: uppercase; color: #64748b; }
+    td { padding: 0.85rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .pill.missing { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- 1. AUTHORIZED ADMIN LOGIN GATE -->
+  <div id="adminLoginGate" class="admin-login-screen">
+    <div class="admin-login-card">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+        <div style="width:44px; height:44px; border-radius:10px; background:#047857; color:#fde047; display:flex; align-items:center; justify-content:center; font-size:1.3rem;">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <h1 style="font-size:1.25rem; font-weight:800;">Bhoomi99 Admin Portal</h1>
+          <div style="font-size:0.78rem; color:#64748b;">Restricted Operations & SQL Server Analytics</div>
+        </div>
+      </div>
+
+      <div id="loginErrorBox" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.82rem; font-weight:600; margin-bottom:1rem;"></div>
+
+      <form onsubmit="AdminPortal.authenticate(event)">
+        <div class="form-group">
+          <label class="form-label">Authorized Admin Phone / ID</label>
+          <input type="text" id="adminPhone" class="form-control" required placeholder="+918023456789" value="+918023456789">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Admin Security Passcode</label>
+          <input type="password" id="adminPasscode" class="form-control" required placeholder="Enter admin passcode">
+          <div style="font-size:0.72rem; color:#64748b; margin-top:4px;">
+            Demo Admin Credentials: <code>+918023456789</code> / <code>Admin@Bhoomi99</code>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.75rem;">
+          <i class="fa-solid fa-lock-open"></i> Verify & Enter Admin Console
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. AUTHORIZED ADMIN DASHBOARD -->
+  <div id="adminDashboardShell" style="display:none;">
+    <header class="admin-topbar">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <i class="fa-solid fa-shield-halved" style="color:#10b981; font-size:1.35rem;"></i>
+        <div>
+          <strong style="font-size:1.05rem;">Bhoomi99 Admin Control Center</strong>
+          <div style="font-size:0.72rem; color:#94a3b8;">Separate Authorized Admin Website • MS SQL Server Ready</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <span id="adminIdentityBadge" style="font-size:0.82rem; color:#cbd5e1; font-weight:600;"></span>
+        <button class="btn btn-danger btn-sm" onclick="AdminPortal.logout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Lock & Sign Out
+        </button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div style="font-size:0.75rem; font-weight:700; color:#64748b; text-transform:uppercase;">Registered Users</div>
+          <div class="stat-val" id="statUsers">0</div>
+          <div style="font-size:0.75rem; color:#047857;">Region, Taluk, Village, Pincode</div>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:0.75rem; font-weight:700; color:#64748b; text-transform:uppercase;">Total Clicks Tracked</div>
+          <div class="stat-val" id="statClicks" style="color:#2563eb;">0</div>
+          <div style="font-size:0.75rem; color:#2563eb;">Per Hour / Day / Week</div>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:0.75rem; font-weight:700; color:#64748b; text-transform:uppercase;">Push Notifications Sent</div>
+          <div class="stat-val" id="statPushCount" style="color:#d97706;">0</div>
+          <div style="font-size:0.75rem; color:#d97706;">Rating-filtered dispatches</div>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:0.75rem; font-weight:700; color:#64748b; text-transform:uppercase;">Highlighted Properties</div>
+          <div class="stat-val" id="statHighlighted">0</div>
+          <div style="font-size:0.75rem; color:#047857;">5/5 Legal Docs Complete</div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="AdminPortal.switchTab('tabClicks', this)"><i class="fa-solid fa-chart-column"></i> Click Analytics (Hour/Day/Week)</button>
+        <button class="tab-btn" onclick="AdminPortal.switchTab('tabPush', this)"><i class="fa-solid fa-bell"></i> Rating-Based Push Notifications</button>
+        <button class="tab-btn" onclick="AdminPortal.switchTab('tabUsers', this)"><i class="fa-solid fa-users"></i> Users & Geography</button>
+      </div>
+
+      <!-- TAB: Click Analytics -->
+      <div id="tabClicks" class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+          <div>
+            <h2 style="font-size:1.15rem; font-weight:800;">Property Click Analytics</h2>
+            <p id="clickSummaryLabel" style="font-size:0.85rem; color:#64748b;"></p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-primary btn-sm gran-btn" data-g="hourly" onclick="AdminPortal.renderClicks('hourly')">Per Hour (24h)</button>
+            <button class="btn btn-outline btn-sm gran-btn" data-g="daily" onclick="AdminPortal.renderClicks('daily')">Per Day (30d)</button>
+            <button class="btn btn-outline btn-sm gran-btn" data-g="weekly" onclick="AdminPortal.renderClicks('weekly')">Per Week (12w)</button>
+          </div>
+        </div>
+        <div style="height:260px; margin-bottom:1.25rem;"><canvas id="adminClickChart"></canvas></div>
+        <table>
+          <thead><tr><th>Time Bucket</th><th>Click Count</th></tr></thead>
+          <tbody id="adminClickTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB: Rating-Based Push Notifications -->
+      <div id="tabPush" class="panel-card" style="display:none;">
+        <h2 style="font-size:1.15rem; font-weight:800; margin-bottom:0.35rem;">Send Push Notifications by User Rating</h2>
+        <p style="font-size:0.85rem; color:#64748b; margin-bottom:1.25rem;">Filter individual or segmented users by rating score and dispatch notifications.</p>
+
+        <form onsubmit="AdminPortal.sendPush(event)" style="background:#f8fafc; padding:1.25rem; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:1.5rem;">
+          <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; margin-bottom:1rem;">
+            <div>
+              <label class="form-label">Min Rating</label>
+              <input type="number" id="pushMinRating" class="form-control" min="0" max="5" step="0.1" value="4.0" oninput="AdminPortal.previewTargets()">
+            </div>
+            <div>
+              <label class="form-label">Max Rating</label>
+              <input type="number" id="pushMaxRating" class="form-control" min="0" max="5" step="0.1" value="5.0" oninput="AdminPortal.previewTargets()">
+            </div>
+            <div>
+              <label class="form-label">Role Filter</label>
+              <select id="pushRoleFilter" class="form-control" onchange="AdminPortal.previewTargets()">
+                <option value="All">All (Buyers & Sellers)</option>
+                <option value="Buyer">Buyer Only</option>
+                <option value="Seller">Seller Only</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Or Specific User</label>
+              <select id="pushIndividualUser" class="form-control" onchange="AdminPortal.previewTargets()"></select>
+            </div>
+          </div>
+
+          <div id="pushTargetsPreview" style="background:#fff; padding:0.75rem; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:1rem;"></div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Notification Title *</label>
+              <input type="text" id="pushTitle" class="form-control" required value="Highlighted RTC + E-Swathu Property Alert">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message Body *</label>
+              <input type="text" id="pushBody" class="form-control" required value="Verified 5/5 legal property in Honnavar (581334) is open for viewing.">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Push Notification</button>
+        </form>
+
+        <h3 style="font-size:1rem; font-weight:800; margin-bottom:0.75rem;">Delivery Logs</h3>
+        <table>
+          <thead><tr><th>Target User</th><th>Rating Filter</th><th>Notification</th><th>Status</th><th>Sent At</th></tr></thead>
+          <tbody id="adminPushLogsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB: Registered Users & Geographic Breakdown -->
+      <div id="tabUsers" class="panel-card" style="display:none;">
+        <h2 style="font-size:1.15rem; font-weight:800; margin-bottom:1rem;">Registered Users & Geographic Metadata</h2>
+        <table>
+          <thead>
+            <tr><th>User</th><th>Role</th><th>Rating</th><th>Region</th><th>Taluk</th><th>Village</th><th>Pincode</th><th>Push</th></tr>
+          </thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AdminPortal = {
+      sessionKey: 'bhoomi_admin_session',
+      chart: null,
+      users: [],
+      clicks: [],
+      pushLogs: [],
+      properties: [],
+
+      init: function() {
+        const sess = sessionStorage.getItem(this.sessionKey);
+        if (sess) {
+          try {
+            const admin = JSON.parse(sess);
+            if (admin && admin.role === 'Admin') {
+              this.showDashboard(admin);
+              return;
+            }
+          } catch {}
+        }
+        document.getElementById('adminLoginGate').style.display = 'flex';
+        document.getElementById('adminDashboardShell').style.display = 'none';
+      },
+
+      authenticate: async function(e) {
+        e.preventDefault();
+        const phone = document.getElementById('adminPhone').value.trim();
+        const pass = document.getElementById('adminPasscode').value;
+        const errBox = document.getElementById('loginErrorBox');
+        errBox.style.display = 'none';
+
+        // Try live backend API first if running on Node/SQL Server
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phoneNumber: phone, password: pass })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.user && data.user.role === 'Admin') {
+              const adminSess = { ...data.user, token: data.token };
+              sessionStorage.setItem(this.sessionKey, JSON.stringify(adminSess));
+              this.showDashboard(adminSess);
+              return;
+            }
+            errBox.innerText = 'Access denied: Only authorized Admin accounts can enter this portal.';
+            errBox.style.display = 'block';
+            return;
+          }
+        } catch {
+          // Static server fallback: verify authorized demo admin credentials
+        }
+
+        if (phone === '+918023456789' && pass === 'Admin@Bhoomi99') {
+          const adminSess = { userId: 1, fullName: 'Admin Coordinator', phoneNumber: phone, role: 'Admin' };
+          sessionStorage.setItem(this.sessionKey, JSON.stringify(adminSess));
+          this.showDashboard(adminSess);
+        } else {
+          errBox.innerText = 'Invalid Admin credentials. Unauthorized access is denied.';
+          errBox.style.display = 'block';
+        }
+      },
+
+      logout: function() {
+        sessionStorage.removeItem(this.sessionKey);
+        this.init();
+      },
+
+      showDashboard: async function(admin) {
+        document.getElementById('adminLoginGate').style.display = 'none';
+        document.getElementById('adminDashboardShell').style.display = 'block';
+        document.getElementById('adminIdentityBadge').innerText = `${admin.fullName || 'Admin'} (${admin.phoneNumber || ''})`;
+
+        await this.loadData();
+        this.renderDashboard();
+      },
+
+      loadData: async function() {
+        this.users = JSON.parse(localStorage.getItem('bhoomi_users_directory') || 'null') || [
+          { id: 1, name: 'Admin Coordinator', phone: '+918023456789', role: 'Admin', rating: 5.0, region: 'Uttara Kannada', taluk: 'Honnavar', village: 'Kasarkod', pincode: '581334', hasPush: true },
+          { id: 2, name: 'Ganesh Hegde', phone: '+919845012345', role: 'Seller', rating: 4.85, region: 'Uttara Kannada', taluk: 'Honnavar', village: 'Kasarkod', pincode: '581334', hasPush: true },
+          { id: 3, name: 'Prashanth Shetty', phone: '+919731234567', role: 'Seller', rating: 4.65, region: 'Udupi', taluk: 'Udupi', village: 'Malpe', pincode: '576108', hasPush: true },
+          { id: 5, name: 'Manjunath Bhat', phone: '+919980112233', role: 'Buyer', rating: 4.90, region: 'Uttara Kannada', taluk: 'Sirsi', village: 'Banavasi', pincode: '581318', hasPush: true },
+          { id: 6, name: 'Kavitha Rao', phone: '+919449887766', role: 'Buyer', rating: 4.30, region: 'Udupi', taluk: 'Kundapura', village: 'Trasi', pincode: '576235', hasPush: true },
+          { id: 7, name: 'Suresh Nayak', phone: '+919844332211', role: 'Buyer', rating: 3.40, region: 'Dakshina Kannada', taluk: 'Mangaluru', village: 'Surathkal', pincode: '575014', hasPush: true }
+        ];
+
+        const now = Date.now();
+        this.clicks = JSON.parse(localStorage.getItem('bhoomi_clicks') || 'null') || [
+          { propertyId: 'prop-101', clickedAt: new Date(now - 1800 * 1000).toISOString() },
+          { propertyId: 'prop-102', clickedAt: new Date(now - 7200 * 1000).toISOString() },
+          { propertyId: 'prop-101', clickedAt: new Date(now - 86400 * 1000).toISOString() },
+          { propertyId: 'prop-103', clickedAt: new Date(now - 3 * 86400 * 1000).toISOString() },
+          { propertyId: 'prop-101', clickedAt: new Date(now - 8 * 86400 * 1000).toISOString() }
+        ];
+
+        this.pushLogs = JSON.parse(localStorage.getItem('bhoomi_push_logs') || 'null') || [
+          { targetName: 'Manjunath Bhat', targetRating: 4.90, filterUsed: 'Rating 4.5 - 5.0 (Buyer)', title: 'Highlighted RTC + E-Swathu Land', body: '2.25 Acre Honnavar estate live.', status: 'Delivered', sentAt: new Date(now - 3600 * 1000).toISOString() }
+        ];
+
+        try {
+          const res = await fetch('../data/properties.json');
+          if (res.ok) this.properties = await res.json();
+        } catch {
+          this.properties = [];
+        }
+      },
+
+      renderDashboard: function() {
+        document.getElementById('statUsers').innerText = this.users.length;
+        document.getElementById('statClicks').innerText = this.clicks.length;
+        document.getElementById('statPushCount').innerText = this.pushLogs.length;
+        const highlighted = this.properties.filter(p => p.rtc_flag && p.mutation_flag && p.family_tree_flag && p.non_agri_eswathu_flag && p.house_number).length;
+        document.getElementById('statHighlighted').innerText = highlighted;
+
+        document.getElementById('pushIndividualUser').innerHTML = `<option value="">-- Filter by Rating Range --</option>` +
+          this.users.filter(u => u.role !== 'Admin').map(u => `<option value="${u.id}">${u.name} (${u.role} • ★ ${Number(u.rating).toFixed(2)})</option>`).join('');
+
+        document.getElementById('adminUsersBody').innerHTML = this.users.map(u => `
+          <tr>
+            <td><strong>${u.name}</strong><div style="font-size:0.75rem;color:#64748b;">${u.phone}</div></td>
+            <td>${u.role}</td>
+            <td><strong style="color:#d97706;">★ ${Number(u.rating).toFixed(2)}</strong></td>
+            <td>${u.region}</td>
+            <td>${u.taluk}</td>
+            <td>${u.village}</td>
+            <td><strong>${u.pincode}</strong></td>
+            <td>${u.hasPush ? '<span class="pill">Subscribed</span>' : '<span class="pill missing">None</span>'}</td>
+          </tr>
+        `).join('');
+
+        this.renderClicks('hourly');
+        this.previewTargets();
+        this.renderPushLogs();
+      },
+
+      renderClicks: function(granularity) {
+        document.querySelectorAll('.gran-btn').forEach(b => {
+          b.classList.toggle('btn-primary', b.getAttribute('data-g') === granularity);
+          b.classList.toggle('btn-outline', b.getAttribute('data-g') !== granularity);
+        });
+
+        const buckets = {};
+        const now = new Date();
+        this.clicks.forEach(c => {
+          const dt = new Date(c.clickedAt);
+          let key = '';
+          if (granularity === 'hourly') {
+            if (now - dt > 24 * 3600 * 1000) return;
+            key = dt.toISOString().slice(0, 13) + ':00';
+          } else if (granularity === 'daily') {
+            if (now - dt > 30 * 24 * 3600 * 1000) return;
+            key = dt.toISOString().slice(0, 10);
+          } else {
+            const ws = new Date(dt);
+            ws.setUTCDate(dt.getUTCDate() - dt.getUTCDay());
+            key = 'Week of ' + ws.toISOString().slice(0, 10);
+          }
+          buckets[key] = (buckets[key] || 0) + 1;
+        });
+
+        const labels = Object.keys(buckets).sort();
+        const counts = labels.map(l => buckets[l]);
+        document.getElementById('clickSummaryLabel').innerText = `${counts.reduce((a, b) => a + b, 0)} clicks (${granularity})`;
+        document.getElementById('adminClickTableBody').innerHTML = labels.map((l, i) => `<tr><td><strong>${l}</strong></td><td>${counts[i]}</td></tr>`).join('') || '<tr><td colspan="2">No clicks in window.</td></tr>';
+
+        const ctx = document.getElementById('adminClickChart');
+        if (ctx && typeof Chart !== 'undefined') {
+          if (this.chart) this.chart.destroy();
+          this.chart = new Chart(ctx, {
+            type: 'bar',
+            data: { labels, datasets: [{ label: `Clicks (${granularity})`, data: counts, backgroundColor: '#047857', borderRadius: 6 }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+          });
+        }
+      },
+
+      getTargets: function() {
+        const minR = parseFloat(document.getElementById('pushMinRating').value || 0);
+        const maxR = parseFloat(document.getElementById('pushMaxRating').value || 5);
+        const role = document.getElementById('pushRoleFilter').value;
+        const ind = document.getElementById('pushIndividualUser').value;
+        return this.users.filter(u => {
+          if (u.role === 'Admin') return false;
+          if (ind) return String(u.id) === String(ind);
+          if (role !== 'All' && u.role !== role) return false;
+          return Number(u.rating) >= minR && Number(u.rating) <= maxR;
+        });
+      },
+
+      previewTargets: function() {
+        const targets = this.getTargets();
+        document.getElementById('pushTargetsPreview').innerHTML = targets.length
+          ? `<div style="font-size:0.8rem;font-weight:700;margin-bottom:4px;">Matching Users (${targets.length}):</div>` +
+            targets.map(u => `<span class="pill" style="margin:2px;">${u.name} (${u.role} • ★ ${Number(u.rating).toFixed(2)})</span>`).join('')
+          : `<span style="color:#dc2626;font-weight:700;font-size:0.85rem;">No users match this rating filter.</span>`;
+      },
+
+      sendPush: function(e) {
+        e.preventDefault();
+        const targets = this.getTargets();
+        if (!targets.length) return;
+        const title = document.getElementById('pushTitle').value.trim();
+        const body = document.getElementById('pushBody').value.trim();
+        const ind = document.getElementById('pushIndividualUser').value;
+        const filterUsed = ind
+          ? `Individual #${ind}`
+          : `Rating ${document.getElementById('pushMinRating').value} - ${document.getElementById('pushMaxRating').value} (${document.getElementById('pushRoleFilter').value})`;
+
+        targets.forEach(u => {
+          this.pushLogs.unshift({
+            targetName: u.name,
+            targetRating: u.rating,
+            filterUsed,
+            title,
+            body,
+            status: u.hasPush ? 'Delivered' : 'Sent',
+            sentAt: new Date().toISOString()
+          });
+        });
+        localStorage.setItem('bhoomi_push_logs', JSON.stringify(this.pushLogs));
+        document.getElementById('statPushCount').innerText = this.pushLogs.length;
+        this.renderPushLogs();
+        alert(`Dispatched push notification to ${targets.length} user(s).`);
+      },
+
+      renderPushLogs: function() {
+        document.getElementById('adminPushLogsBody').innerHTML = this.pushLogs.slice(0, 25).map(l => `
+          <tr>
+            <td><strong>${l.targetName}</strong> <span style="color:#d97706;">★ ${Number(l.targetRating).toFixed(2)}</span></td>
+            <td>${l.filterUsed}</td>
+            <td><strong>${l.title}</strong><div style="font-size:0.78rem;color:#64748b;">${l.body}</div></td>
+            <td><span class="pill">${l.status}</span></td>
+            <td style="font-size:0.75rem;color:#64748b;">${new Date(l.sentAt).toLocaleString('en-IN')}</td>
+          </tr>
+        `).join('');
+      },
+
+      switchTab: function(tabId, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['tabClicks', 'tabPush', 'tabUsers'].forEach(id => {
+          document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => AdminPortal.init());
+  </script>
+</body>
+</html>

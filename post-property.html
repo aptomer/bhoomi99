@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Portal — Post Property & Required Documents | Bhoomi99</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <div class="nav-left">
+        <a href="index.html" class="brand-logo"></a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search & Map</a></li>
+        <li><a href="trust-tools.html" class="nav-link">E-Swathu & Tools</a></li>
+        <li><a href="pricing.html" class="nav-link">Pricing Plans</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        </div>
+        <div id="navAuthBox"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="wizard-container">
+      <div style="text-align:center; margin-bottom:2rem;">
+        <h1 style="font-size:1.85rem; font-weight:800; color:var(--primary-dark);">Seller Property & Document Submission</h1>
+        <p style="color:var(--text-muted); font-size:0.95rem;">Complete RTC, Mutation, Family Tree, E-Swathu & House Number to earn Highlighted Property status.</p>
+      </div>
+
+      <!-- Stepper -->
+      <div class="wizard-stepper">
+        <div class="step-item active" id="stepBadge1"><div class="step-circle">1</div><span class="step-label">Seller Info</span></div>
+        <div class="step-item" id="stepBadge2"><div class="step-circle">2</div><span class="step-label">Location & GPS</span></div>
+        <div class="step-item" id="stepBadge3"><div class="step-circle">3</div><span class="step-label">Size, Legal & Trees</span></div>
+        <div class="step-item" id="stepBadge4"><div class="step-circle">4</div><span class="step-label">Photos & Docs</span></div>
+        <div class="step-item" id="stepBadge5"><div class="step-circle">5</div><span class="step-label">Review & Publish</span></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="stepSection1">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">1. Seller Contact Details</h3>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Seller Full Name *</label>
+            <input type="text" id="propSellerName" class="form-control" value="Ganesh Hegde" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mobile Number *</label>
+            <input type="tel" id="propSellerPhone" class="form-control" value="9845012345" required>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:1.5rem;">
+          <button type="button" class="btn btn-primary btn-lg" onclick="BhoomiPost.nextStep()">
+            Next: Location & GPS Pin <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="stepSection2" style="display:none;">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">2. Geographic Details & GPS Pin</h3>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Region / District *</label>
+            <select id="propDistrict" class="form-control">
+              <option value="Uttara Kannada" selected>Uttara Kannada</option>
+              <option value="Udupi">Udupi</option>
+              <option value="Dakshina Kannada">Dakshina Kannada</option>
+              <option value="Shivamogga">Shivamogga</option>
+              <option value="Bengaluru Urban">Bengaluru Urban</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Taluk *</label>
+            <select id="propTaluk" class="form-control">
+              <option value="Honnavar" selected>Honnavar</option>
+              <option value="Bhatkal">Bhatkal</option>
+              <option value="Kumta">Kumta</option>
+              <option value="Karwar">Karwar</option>
+              <option value="Sirsi">Sirsi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Village *</label>
+            <input type="text" id="propVillage" class="form-control" value="Kasarkod" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pincode *</label>
+            <input type="text" id="propPincode" class="form-control" value="581334" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Survey Number *</label>
+            <input type="text" id="propSurveyNo" class="form-control" value="142/2A" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hissa Number</label>
+            <input type="text" id="propHissaNo" class="form-control" value="2A">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-location-crosshairs" style="color:var(--danger);"></i> GPS Pin (Click or drag marker on map)</label>
+          <div id="sellerGpsPickerMap" style="height:240px; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-bottom:0.75rem;"></div>
+          <div class="form-grid-2">
+            <input type="number" step="0.000001" id="propLat" class="form-control" value="14.281200" placeholder="Latitude">
+            <input type="number" step="0.000001" id="propLng" class="form-control" value="74.443900" placeholder="Longitude">
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:1.5rem;">
+          <button type="button" class="btn btn-outline" onclick="BhoomiPost.prevStep()">Back</button>
+          <button type="button" class="btn btn-primary btn-lg" onclick="BhoomiPost.nextStep()">Next: Size, Legal & Trees <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="stepSection3" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+          <h3 style="font-size:1.2rem; font-weight:800;">3. Area, Rates, Legal Flags & Border Trees</h3>
+          <div id="sellerHighlightStatus"></div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Property Type</label>
+            <select id="propType" class="form-control">
+              <option value="agricultural" selected>Agricultural / Plantation</option>
+              <option value="residential_plot">Residential Plot</option>
+              <option value="commercial">Commercial</option>
+              <option value="villa_house">House / Villa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Quoted Price (₹ INR) *</label>
+            <input type="number" id="propAmount" class="form-control" value="4500000" required>
+          </div>
+        </div>
+
+        <!-- Auto-converting Size Inputs -->
+        <div style="background:var(--bg-body); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-bottom:1rem;">
+          <label class="form-label">Property Size (1 Gunta = 1,089 Sq. Ft. | 1 Acre = 40 Guntas = 43,560 Sq. Ft.)</label>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.75rem; margin-bottom:0.75rem;">
+            <div><span class="form-help">Acres</span><input type="number" id="propAcres" step="0.01" class="form-control" value="1.00"></div>
+            <div><span class="form-help">Guntas</span><input type="number" id="propGuntas" step="0.1" class="form-control" value="40.00"></div>
+            <div><span class="form-help">Sq. Ft.</span><input type="number" id="propSqft" class="form-control" value="43560"></div>
+          </div>
+          <div id="sellerRatePreview" class="rate-breakdown-strip" style="margin-bottom:0;"></div>
+        </div>
+
+        <!-- 5 Legal Attributes -->
+        <div style="background:var(--primary-subtle); padding:1rem; border-radius:var(--radius-md); border:1px solid #a7f3d0; margin-bottom:1.25rem;">
+          <label class="form-label" style="color:var(--primary-dark);">Legal & Cadastral Flags (All 5 = Highlighted Property)</label>
+          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.65rem; margin-bottom:0.75rem;">
+            <label><input type="checkbox" id="flagRtc" checked> RTC / Pahani Available</label>
+            <label><input type="checkbox" id="flagMutation" checked> Mutation (MR) Available</label>
+            <label><input type="checkbox" id="flagFamilyTree" checked> Family Tree (Vamshavruksha)</label>
+            <label><input type="checkbox" id="flagESwathu" checked> Non-Agricultural / E-Swathu</label>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">House Number (GP / Municipal)</label>
+            <input type="text" id="propHouseNo" class="form-control" value="GP-108" placeholder="e.g. GP-412/B">
+          </div>
+        </div>
+
+        <!-- Border Trees & Agricultural Info -->
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-tree" style="color:var(--primary);"></i> Border Trees Information</label>
+          <input type="text" id="propBorderTrees" class="form-control" value="30 Coconut palms, 15 Teakwood trees on East boundary, Bamboo fence on North">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Agricultural & Soil / Water Information</label>
+          <textarea id="propAgriNotes" class="form-control" rows="2">Red laterite soil, open well with perennial water, drip irrigation & 3-phase power.</textarea>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:1.5rem;">
+          <button type="button" class="btn btn-outline" onclick="BhoomiPost.prevStep()">Back</button>
+          <button type="button" class="btn btn-primary btn-lg" onclick="BhoomiPost.nextStep()">Next: Photos & Required Docs <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Photos & Required Seller Documents Upload -->
+      <div id="stepSection4" style="display:none;">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">4. Land Photos & Required Documents Upload</h3>
+
+        <div class="form-group">
+          <label class="form-label">Listing Title</label>
+          <input type="text" id="propTitle" class="form-control" placeholder="e.g. 1.00 Acre Fertile Arecanut & Coconut Estate in Kasarkod">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload Land Photos</label>
+          <input type="file" id="propPhotosInput" class="form-control" accept="image/*" multiple>
+          <div id="photoPreviewGrid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.5rem; margin-top:0.75rem;"></div>
+        </div>
+
+        <!-- Mandatory / Structured Seller Document Upload Flow -->
+        <div style="background:var(--bg-body); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+          <h4 style="font-size:0.95rem; font-weight:800; margin-bottom:0.75rem;"><i class="fa-solid fa-file-shield"></i> Required Seller Documents (Tracked in SQL Server)</h4>
+          <div style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div>
+              <label class="form-label">1. RTC / Pahani Document (PDF/Image)</label>
+              <input type="file" class="form-control" onchange="BhoomiPost.handleDocUpload('RTC_PAHANI', this)">
+              <div id="docStatus-RTC_PAHANI" class="form-help">Pending upload</div>
+            </div>
+            <div>
+              <label class="form-label">2. Mutation Extract (MR)</label>
+              <input type="file" class="form-control" onchange="BhoomiPost.handleDocUpload('MUTATION_EXTRACT', this)">
+              <div id="docStatus-MUTATION_EXTRACT" class="form-help">Pending upload</div>
+            </div>
+            <div>
+              <label class="form-label">3. Family Tree (Vamshavruksha)</label>
+              <input type="file" class="form-control" onchange="BhoomiPost.handleDocUpload('FAMILY_TREE', this)">
+              <div id="docStatus-FAMILY_TREE" class="form-help">Pending upload</div>
+            </div>
+            <div>
+              <label class="form-label">4. Non-Agricultural / E-Swathu Form 9 & 11A</label>
+              <input type="file" class="form-control" onchange="BhoomiPost.handleDocUpload('ESWATHU_NA_ORDER', this)">
+              <div id="docStatus-ESWATHU_NA_ORDER" class="form-help">Pending upload</div>
+            </div>
+            <div>
+              <label class="form-label">5. House Tax / Assessment Receipt</label>
+              <input type="file" class="form-control" onchange="BhoomiPost.handleDocUpload('HOUSE_TAX_RECEIPT', this)">
+              <div id="docStatus-HOUSE_TAX_RECEIPT" class="form-help">Pending upload</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:1.5rem;">
+          <button type="button" class="btn btn-outline" onclick="BhoomiPost.prevStep()">Back</button>
+          <button type="button" class="btn btn-primary btn-lg" onclick="BhoomiPost.nextStep()">Review & Publish <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div id="stepSection5" style="display:none;">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">5. Review & Publish Listing</h3>
+        <div id="finalSummaryBox" style="margin-bottom:1.5rem;"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:1.5rem;">
+          <button type="button" class="btn btn-outline" onclick="BhoomiPost.prevStep()">Back</button>
+          <button type="button" class="btn btn-primary btn-lg" onclick="BhoomiPost.submitListing()">
+            <i class="fa-solid fa-rocket"></i> Publish Property Listing
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/land-utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/post-property.js"></script>
+</body>
+</html>
